@@ -1,4 +1,42 @@
-# Micronaut Kubernetes
+# Micronaut Kubernetes - With Support for Kubernetes Java Client 24.0.0
+
+This version was created to handle support for the Kubernetes Java Client `24.0.0` as the highest micronaut 4 version (`v7.2.0`) is using `22.0.1` per the `gradle/libs.versions.toml`
+
+## Setup
+
+The code will not build without the following setup from the root path of the project
+
+First stop any existing daemons
+```
+./gradlew --stop
+```
+
+Then increase the size of the yaml buffers
+
+```
+export JAVA_TOOL_OPTIONS="-DmaxYamlCodePoints=134217728"
+```
+
+## Building the patch
+Then to build - just build the client as there are a bunch of watch api related issues
+
+```
+./gradlew clean :micronaut-kubernetes-client:build -x checkstyleMain
+```
+
+You can then check that the v24.0.0 library has been compiled against
+```
+./gradlew :micronaut-kubernetes-client:dependencies --configuration runtimeClasspath | grep "client-java"
+```
+
+which should show
+```
+Picked up JAVA_TOOL_OPTIONS: -DmaxYamlCodePoints=134217728
++--- io.kubernetes:client-java:24.0.0
+|    +--- io.kubernetes:client-java-api:24.0.0
+|    +--- io.kubernetes:client-java-proto:24.0.0
+
+```
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.micronaut.kubernetes/micronaut-kubernetes-discovery-client.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22io.micronaut.kubernetes%22%20AND%20a:%22micronaut-kubernetes-discovery-client%22)
 ![Snapshot](https://img.shields.io/badge/dynamic/xml?color=yellow&label=Snapshot&query=%2F%2Fmetadata%2Fversioning%2Flatest&url=https%3A%2F%2Fs01.oss.sonatype.org%2Fcontent%2Frepositories%2Fsnapshots%2Fio%2Fmicronaut%2Fkubernetes%2Fmicronaut-kubernetes-client%2Fmaven-metadata.xml)
